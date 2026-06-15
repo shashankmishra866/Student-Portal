@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Timetable Portal</title>
+
+<style>
+/* BACKGROUND */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #1f4e79, #6dd5ed, #fddb92);
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+}
+
+/* LOGIN CONTAINER */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* LOGIN BOX */
+.right {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 320px;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 25px;
+    border: none;
+    background: #eef2f7;
+}
+
+button {
+    width: 95%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+
+/* DASHBOARD */
+#dashboard {
+    display: none;
+    width: 100%;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: #1e3c72;
+    color: white;
+    padding: 20px;
+    float: left;
+    height: 100vh;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.sidebar li:hover {
+    background: #2a5298;
+}
+
+/* CONTENT */
+.content {
+    margin-left: 250px;
+    padding: 30px;
+    background: #f4f4f4;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* SECTIONS */
+.section {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+th {
+    background: #2a5298;
+    color: white;
+}
+
+/* ANIMATION */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ATTENDANCE */
+.attendance {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.att-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.att-box span:first-child {
+    width: 100px;
+    font-weight: bold;
+}
+
+.bar {
+    flex: 1;
+    height: 12px;
+    background: #ddd;
+    margin: 0 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+    border-radius: 10px;
+    transition: width 1s ease, background 0.5s ease;
+}
+
+/* COLORS */
+.green { background: #4CAF50; }
+.yellow { background: #FFC107; }
+.red { background: #f44336; }
+
+/* FEES */
+.fees-box {
+    background: #4CAF50;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* QUOTES */
+.quotes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.quote {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    width: 200px;
+    font-style: italic;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginContainer">
+    <div class="right">
+        <h2>LOGIN</h2>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">LOGIN</button>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>👤 Student ID: SH123</h3>
+        <ul>
+            <li onclick="showSection('home')">🏠 Home</li>
+            <li onclick="showSection('courses')">📚 My Courses</li>
+            <li onclick="showSection('registration')">📝 Registration</li>
+            <li onclick="showSection('timetable')">📅 Timetable</li>
+            <li onclick="showSection('faculty')">👨‍🏫 My Faculty</li>
+            <li onclick="showSection('resultSec')">📊 Result</li>
+            <li onclick="showSection('fees')">💰 Fees</li>
+            <li onclick="showSection('scholarship')">🎓 Scholarship</li>
+            <li onclick="showSection('hostel')">🏨 Hostel</li>
+            <li onclick="logout()">🚪 Logout</li>
+        </ul>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <div id="home" class="section active">
+
+            <h2>Welcome 👋</h2>
+
+            <h3>✨ Daily Motivation</h3>
+            <div class="quotes">
+                <div class="quote">"Push yourself, because no one else will."</div>
+                <div class="quote">"Success starts with self-discipline."</div>
+                <div class="quote">"Dream big, work hard."</div>
+                <div class="quote">"Consistency beats talent."</div>
+            </div>
+
+            <!-- ATTENDANCE -->
+<h3>📊 Attendance</h3>
+
+<div class="attendance">
+
+    <div class="att-box">
+        <span>CG</span>
+        <div class="bar"><div class="fill" data-per="95"></div></div>
+        <span>95%</span>
+    </div>
+
+    <div class="att-box">
+        <span>CG LAB</span>
+        <div class="bar"><div class="fill" data-per="100"></div></div>
+        <span>100%</span>
+    </div>
+
+    <div class="att-box">
+        <span>OS</span>
+        <div class="bar"><div class="fill" data-per="90"></div></div>
+        <span>90%</span>
+    </div>
+
+    <div class="att-box">
+        <span>OS LAB</span>
+        <div class="bar"><div class="fill" data-per="100"></div></div>
+        <span>100%</span>
+    </div>
+
+    <div class="att-box">
+        <span>TAC</span>
+        <div class="bar"><div class="fill" data-per="98"></div></div>
+        <span>98%</span>
+    </div>
+
+    <div class="att-box">
+        <span>Maths</span>
+        <div class="bar"><div class="fill" data-per="84"></div></div>
+        <span>84%</span>
+    </div>
+
+    <div class="att-box">
+        <span>MPMC</span>
+        <div class="bar"><div class="fill" data-per="87"></div></div>
+        <span>87%</span>
+    </div>
+
+    <div class="att-box">
+        <span>MPMC LAB</span>
+        <div class="bar"><div class="fill" data-per="100"></div></div>
+        <span>100%</span>
+    </div>
+
+    <div class="att-box">
+        <span>WP</span>
+        <div class="bar"><div class="fill" data-per="70"></div></div>
+        <span>70%</span>
+    </div>
+
+    <div class="att-box">
+        <span>WP LAB</span>
+        <div class="bar"><div class="fill" data-per="100"></div></div>
+        <span>100%</span>
+    </div>
+
+    <div class="att-box">
+        <span>German</span>
+        <div class="bar"><div class="fill" data-per="80"></div></div>
+        <span>80%</span>
+    </div>
+
+    <div class="att-box">
+        <span>CSS</span>
+        <div class="bar"><div class="fill" data-per="75"></div></div>
+        <span>75%</span>
+    </div>
+
+    <div class="att-box">
+        <span>BEH</span>
+        <div class="bar"><div class="fill" data-per="100"></div></div>
+        <span>100%</span>
+    </div>
+
+    <div class="att-box">
+        <span>MT</span>
+        <div class="bar"><div class="fill" data-per="94"></div></div>
+        <span>94%</span>
+    </div>
+
+</div>
+
+        </div>
+
+        <div id="courses" class="section">My Courses Page</div>
+        <div id="registration" class="section">Registration Page</div>
+
+        <div id="timetable" class="section">
+            <h2>Select Day</h2>
+            <select id="day">
+                <option value="">--Select Day--</option>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+            </select>
+
+            <button onclick="showTimetable()">Show Timetable</button>
+            <div id="result"></div>
+        </div>
+
+        <div id="faculty" class="section">Faculty Info</div>
+        <div id="resultSec" class="section">Results Page</div>
+        <div id="fees" class="section">Fees Page</div>
+        <div id="scholarship" class="section">Scholarship Page</div>
+        <div id="hostel" class="section">Hostel Info</div>
+
+    </div>
+</div>
+
+<script>
+
+/* LOGIN */
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "admin" && pass === "1234") {
+        document.getElementById("loginContainer").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+        setAttendanceBars();
+    } else {
+        alert("Invalid Login!");
+    }
+}
+
+/* LOGOUT */
+function logout() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("loginContainer").style.display = "flex";
+}
+
+/* SECTION SWITCH */
+function showSection(id) {
+    document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+/* ATTENDANCE LOGIC */
+function setAttendanceBars() {
+    document.querySelectorAll(".fill").forEach(bar => {
+        let value = Number(bar.getAttribute("data-per"));
+
+        bar.style.width = value + "%";
+
+        bar.classList.remove("green", "yellow", "red");
+
+        if (value < 75) bar.classList.add("red");
+        else if (value <= 85) bar.classList.add("yellow");
+        else bar.classList.add("green");
+    });
+}
+
+window.addEventListener("load", setAttendanceBars);
+
+/* TIMETABLE DATA */
+const timetable = {
+Monday: [
+{time:"9-10", code:"CSE2404", name:"COMPUTER GRAPHICS"},
+{time:"10-11", code:"CSE2401", name:"THEORY OF AUTOMATA & COMPUTATION"},
+{time:"11-12", code:"CSE2403", name:"DISCRETE MATHEMATICS"},
+{time:"12-1", code:"LAN2452", name:"GERMAN"},
+{time:"2-4", code:"ECE2413", name:"MICROPROCESSOR & MICROCONTROLLER LAB"},
+{time:"4-5", code:"CSE2402", name:"OPERATING SYSTEMS"}
+],
+Tuesday: [
+{time:"9-10", code:"CSE2402", name:"OPERATING SYSTEMS"},
+{time:"10-11", code:"ECE2411", name:"MICROPROCESSOR & MICROCONTROLLER"},
+{time:"11-12", code:"CSE2401", name:"THEORY OF AUTOMATA & COMPUTATION"},
+{time:"12-1", code:"CSE2403", name:"DISCRETE MATHEMATICS"},
+{time:"2-4", code:"CSE2406", name:"COMPUTER GRAPHICS LAB"}
+],
+Wednesday: [
+{time:"9-10", code:"CSE2404", name:"COMPUTER GRAPHICS"},
+{time:"10-11", code:"CSE2402", name:"OPERATING SYSTEMS"},
+{time:"11-12", code:"ECE2411", name:"MICROPROCESSOR & MICROCONTROLLER"},
+{time:"12-1", code:"CSE2401", name:"THEORY OF AUTOMATA & COMPUTATION"},
+{time:"2-4", code:"CSE2405", name:"OPERATING SYSTEMS LAB WITH UNIX"},
+{time:"4-5", code:"PES002", name:"PHYSICAL EDUCATION AND SPORTS"}
+],
+Thursday: [
+{time:"9-10", code:"CSE2401", name:"THEORY OF AUTOMATA & COMPUTATION"},
+{time:"10-11", code:"CSE2404", name:"COMPUTER GRAPHICS"},
+{time:"11-12", code:"CSE2402", name:"OPERATING SYSTEMS"},
+{time:"12-1", code:"CSS2451", name:"EFFECTIVE WRITING SKILLS"},
+{time:"2-4", code:"CSE2409", name:"WEB PROGRAMMING LAB"},
+{time:"4-5", code:"PES002", name:"PHYSICAL EDUCATION AND SPORTS"}
+],
+Friday: [
+{time:"9-10", code:"CSE2403", name:"DISCRETE MATHEMATICS"},
+{time:"10-11", code:"LAN2452", name:"GERMAN"},
+{time:"11-12", code:"CSE2407", name:"WEB PROGRAMMING"},
+{time:"12-1", code:"CSE2404", name:"COMPUTER GRAPHICS"},
+{time:"2-3", code:"CSE2401", name:"THEORY OF AUTOMATA & COMPUTATION"},
+{time:"3-4", code:"CSE2402", name:"OPERATING SYSTEMS"},
+{time:"4-5", code:"PES002", name:"PHYSICAL EDUCATION AND SPORTS"}
+]
+};
+
+/* SHOW TIMETABLE */
+function showTimetable() {
+    let day = document.getElementById("day").value;
+    let result = document.getElementById("result");
+
+    if(day === "") {
+        result.innerHTML = "Select a day!";
+        return;
+    }
+
+    if(day === "Saturday" || day === "Sunday") {
+        result.innerHTML = "<h3>Holiday 🎉</h3>";
+        return;
+    }
+
+    let data = timetable[day];
+
+    let html = `<h3>${day}</h3><table>
+    <tr><th>Time</th><th>Code</th><th>Subject</th></tr>`;
+
+    data.forEach(row => {
+        html += `<tr>
+        <td>${row.time}</td>
+        <td>${row.code}</td>
+        <td>${row.name}</td>
+        </tr>`;
+    });
+
+    html += "</table>";
+    result.innerHTML = html;
+}
+
+
+</script>
+
+</body>
+</html>
